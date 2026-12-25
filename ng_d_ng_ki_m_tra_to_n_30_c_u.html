@@ -691,7 +691,6 @@
           <span id="timerText">40:00</span>
         </div>
         <button id="btnSubmitTop" class="btn-primary" type="button" disabled>Nộp bài</button>
-        <button id="btnResetTop" class="btn-ghost" type="button" disabled>Làm lại bài</button>
       </div>
     </div>
   </header>
@@ -747,21 +746,49 @@
       </section>
 
       <div id="examView" class="exam-grid">
-      <div class="q-header">
-        <div>
-          <span class="q-tag" style="background:var(--success-bg); color:#166534;">Hoàn thành bài kiểm tra</span>
-          <h2 style="margin:8px 0 0; font-size:24px;">Kết quả làm bài</h2>
-        </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button id="btnBackToExam" class="btn-secondary" type="button">Làm lại bài</button>
-        </div>
+        <section class="card" aria-label="Câu hỏi">
+          <div class="q-header">
+            <div>
+              <span id="qBadge" class="q-tag"></span>
+              <span id="qPart" class="q-tag"></span>
+            </div>
+            <span id="qTopic" class="q-topic"></span>
+          </div>
+          <h2 id="qPrompt" class="q-prompt"></h2>
+          <div id="qVisual" class="visual-box" style="display:none;"></div>
+          <div id="qAnswers"></div>
+          <div class="q-footer">
+            <button id="btnPrev" class="btn-secondary" type="button">← Câu trước</button>
+            <button id="btnClear" class="btn-ghost" type="button">Xóa câu trả lời</button>
+            <button id="btnNext" class="btn-primary" type="button">Câu tiếp →</button>
+          </div>
+        </section>
+
+        <aside class="card nav-card" aria-label="Danh sách câu hỏi">
+          <h2>Danh sách câu hỏi</h2>
+          <div class="nav-legend">
+            <span class="legend-dot"><i style="background:#dbeafe;"></i>Đã trả lời</span>
+            <span class="legend-dot"><i style="background:var(--surface-soft);"></i>Chưa trả lời</span>
+          </div>
+          <div class="nav-group-title">Phần I • Tiếng Việt</div>
+          <div id="navPart1" class="nav-grid"></div>
+          <div class="nav-group-title">Phần II • Tiếng Anh</div>
+          <div id="navPart2" class="nav-grid"></div>
+        </aside>
       </div>
 
-      <div id="resultStats" class="result-hero"></div>
-
-      <h3 style="margin:0 0 12px; font-size:17px;">Xem lại chi tiết từng câu</h3>
-      <div id="reviewList" class="review-list"></div>
-    </section>
+      <section id="resultView" class="card" style="display:none;" aria-label="Kết quả bài kiểm tra">
+        <div class="q-header">
+          <div>
+            <span class="q-tag" style="background:var(--success-bg); color:#166534;">Hoàn thành bài kiểm tra</span>
+            <h2 style="margin:8px 0 0; font-size:24px;">Kết quả làm bài</h2>
+          </div>
+        </div>
+        <div id="resultStats" class="result-hero"></div>
+        <h3 style="margin:0 0 12px; font-size:17px;">Xem lại chi tiết từng câu</h3>
+        <div id="reviewList" class="review-list"></div>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -979,38 +1006,38 @@
       // PHẦN II: 5 CÂU TIẾNG ANH
       {
         id: 26, part: 2, label: "Question 26", topic: "Place Value", type: "mcq",
-        prompt: "In the number 342 719, the digit 7 is in the:",
-        options: ["ones place", "tens place", "hundreds place", "thousands place"],
+        prompt: "What is the value of the digit 6 in the number 564,820?",
+        options: ["600", "6,000", "60,000", "600,000"],
         answer: 2,
-        explain: "In 342 719, from right to left: 9 is ones, 1 is tens, and 7 is hundreds."
+        explain: "The digit 6 is in the ten-thousands place, so its value is 60,000."
       },
       {
         id: 27, part: 2, label: "Question 27", topic: "Multiplication", type: "mcq",
-        prompt: "Which number completes the equation: 125 × 8 = ?",
-        options: ["800", "900", "1 000", "1 200"],
-        answer: 2,
-        explain: "125 × 8 = 1 000."
+        prompt: "Calculate: 24,530 + 17,470 = ?",
+        options: ["41,000", "42,000", "42,100", "41,900"],
+        answer: 1,
+        explain: "24,530 + 17,470 = 42,000."
       },
       {
         id: 28, part: 2, label: "Question 28", topic: "Time", type: "mcq",
-        prompt: "How many seconds are there in 3 minutes?",
-        options: ["180", "160", "200", "300"],
-        answer: 0,
-        explain: "3 × 60 = 180 seconds."
+        prompt: "Convert the unit of mass: 5 tons 40 kg = ............ kg.",
+        options: ["540", "5,400", "5,040", "50,040"],
+        answer: 2,
+        explain: "5 tons = 5,000 kg, and 5,000 + 40 = 5,040 kg."
       },
       {
         id: 29, part: 2, label: "Question 29", topic: "Geometry", type: "mcq",
-        prompt: "A rectangle is 8 cm long and 5 cm wide. What is its area?",
-        options: ["13 cm²", "26 cm²", "40 cm²", "80 cm²"],
-        answer: 2,
-        explain: "Area = length × width = 8 × 5 = 40 cm²."
+        prompt: "A robot takes 4 seconds to tighten one screw. How many seconds does it take the robot to tighten 12 screws at the same speed?",
+        options: ["36 seconds", "40 seconds", "44 seconds", "48 seconds"],
+        answer: 3,
+        explain: "12 × 4 = 48 seconds."
       },
       {
         id: 30, part: 2, label: "Question 30", topic: "Word Problem", type: "mcq",
-        prompt: "A shop sells 6 notebooks for $18. How much do 3 notebooks cost?",
-        options: ["$6", "$9", "$12", "$15"],
-        answer: 1,
-        explain: "The cost of one notebook is $18 ÷ 6 = $3. So 3 notebooks cost 3 × $3 = $9."
+        prompt: "Round the number 6,849,000 to the nearest hundred thousand.",
+        options: ["6,800,000", "6,900,000", "6,850,000", "7,000,000"],
+        answer: 0,
+        explain: "The ten-thousands digit is 4, so round down to 6,800,000."
       }
     ];
 
@@ -1300,7 +1327,6 @@
       el.resultView.style.display = "none";
 
       document.getElementById("btnSubmitTop").disabled = false;
-      document.getElementById("btnResetTop").disabled = false;
 
       renderStudentBanner();
       renderQuestion();
@@ -1619,25 +1645,6 @@
       }
     }
 
-    function resetExam() {
-      stopTimer();
-      started = false;
-      submitted = false;
-      currentIdx = 0;
-      answers = Array(QUESTIONS.length).fill(null);
-      remainingSeconds = TOTAL_SECONDS;
-      elapsedSeconds = 0;
-      el.examDate.value = getCurrentDateTimeLocal();
-
-      updateTimerUI();
-      el.examSession.style.display = "none";
-      el.startView.style.display = "block";
-      document.getElementById("btnSubmitTop").disabled = true;
-      document.getElementById("btnResetTop").disabled = true;
-      el.studentName.focus();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
     // Events
     el.startForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1673,20 +1680,6 @@
     document.getElementById("btnSubmitTop").addEventListener("click", () => {
       if (started && !submitted) requestSubmit();
     });
-
-    document.getElementById("btnResetTop").addEventListener("click", () => {
-      if (!started) return;
-      openModal({
-        title: "Làm lại từ đầu?",
-        desc: "Toàn bộ đáp án hiện tại sẽ bị xóa, quay lại màn hình nhập thông tin và đặt lại đồng hồ 40:00.",
-        actions: [
-          { label: "Hủy", className: "btn-secondary" },
-          { label: "Làm lại", className: "btn-danger", onClick: resetExam }
-        ]
-      });
-    });
-
-    document.getElementById("btnBackToExam").addEventListener("click", resetExam);
 
     document.getElementById("btnDeployHelp").addEventListener("click", () => {
       openModal({
