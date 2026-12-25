@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề Kiểm Tra Toán 30 Câu (25 TV + 5 TA)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --text: #0f172a;
+      --muted: #5b6b82;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --border: #dbe3ef;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.warning {
+      background: var(--warning-bg);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .timer-pill.danger {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+      color: #991b1b;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+    .btn-danger:hover { background: #b91c1c; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { color: var(--text); background: var(--surface-soft); }
+
+    /* Màn hình chào / nhập thông tin */
+    .start-card {
+      max-width: 680px;
+      margin: 26px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .start-card h2 {
+      margin: 10px 0 6px;
+      font-size: 24px;
+    }
+
+    .start-desc {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .info-field.full { grid-column: 1 / -1; }
+
+    @media (max-width: 600px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    .info-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .req-star { color: var(--danger); }
+
+    .info-field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .info-field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .info-field input.invalid {
+      border-color: var(--danger);
+      background: #fffafa;
+    }
+
+    .error-text {
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--danger);
+      display: none;
+    }
+
+    .error-text.show { display: block; }
+
+    .student-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      font-size: 14px;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1220px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 18px;
+      flex: 1;
+    }
+
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar {
+      height: 9px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .exam-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .q-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--primary-dark);
+    }
+
+    .q-tag.en {
+      background: #f0fdf4;
+      color: #15803d;
+    }
+
+    .q-topic {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .q-prompt {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 18px;
+      color: var(--text);
+    }
+
+    .visual-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .visual-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: 14px 16px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .option-btn:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-key {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .fill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .fill-grid { grid-template-columns: 1fr; }
+    }
+
+    .fill-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .fill-field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 16px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .fill-field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .hint-note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .q-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Navigator Sidebar */
+    .nav-card h2 {
+      margin: 0 0 4px;
+      font-size: 15px;
+    }
+
+    .nav-legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 10px 0 14px;
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-dot i {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .nav-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 0 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .nav-item {
+      padding: 8px 0;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+    }
+
+    .nav-item.answered {
+      background: #dbeafe;
+      color: var(--primary-dark);
+    }
+
+    .nav-item.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+
+    .nav-item.correct {
+      background: var(--success-bg);
+      color: #166534;
+    }
+
+    .nav-item.wrong {
+      background: var(--danger-bg);
+      color: #991b1b;
+    }
+
+    /* Results */
+    .result-hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--primary-dark);
+    }
+
+    .review-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .review-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .review-item.is-correct { border-color: #86efac; background: #f8fff9; }
+    .review-item.is-wrong { border-color: #fca5a5; background: #fffafa; }
+
+    .badge-status {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .badge-status.ok { background: var(--success-bg); color: #166534; }
+    .badge-status.no { background: var(--danger-bg); color: #991b1b; }
+
+    .explain-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      font-size: 14px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 540px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal h3 { margin: 0 0 8px; font-size: 19px; }
+    .modal p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    pre.code-tip {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      overflow-x: auto;
+      margin: 10px 0 16px;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1220px;
+      width: 100%;
+      margin: 24px auto 20px;
+      padding: 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">30</div>
+        <div>
+          <h1>Đề Kiểm Tra Toán 30 Câu</h1>
+          <p>25 câu Tiếng Việt + 5 câu Tiếng Anh • Không cần Database</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="timerPill" class="timer-pill" aria-live="polite">
+          <span>⏱</span>
+          <span id="timerText">40:00</span>
+        </div>
+        <button id="btnSubmitTop" class="btn-primary" type="button" disabled>Nộp bài</button>
+        <button id="btnResetTop" class="btn-ghost" type="button" disabled>Làm lại bài</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Màn hình chào / nhập thông tin bắt buộc -->
+    <section id="startView" class="start-card" aria-label="Thông tin học sinh trước khi làm bài">
+      <span class="q-tag">Đề Kiểm Tra Toán 30 Câu • 40 Phút</span>
+      <h2>Nhập thông tin trước khi vào làm bài</h2>
+      <p class="start-desc">
+        Gồm <strong>25 câu Tiếng Việt</strong> (biểu thức chứa chữ, góc, đồng hồ, hình học, cấu tạo số, làm tròn số, dãy số tự nhiên, tính toán số có 5 chữ số, đổi đơn vị đo, toán đố suy luận) và <strong>5 câu Tiếng Anh</strong>. Không lưu cơ sở dữ liệu.
+      </p>
+
+      <form id="startForm" novalidate>
+        <div class="info-grid">
+          <div class="info-field full">
+            <label for="studentName">Họ và tên <span class="req-star">*</span></label>
+            <input id="studentName" type="text" placeholder="Ví dụ: Nguyễn Minh Anh" autocomplete="name" required />
+            <div id="nameError" class="error-text">Vui lòng nhập Họ và tên trước khi bắt đầu làm bài.</div>
+          </div>
+
+          <div class="info-field">
+            <label for="studentClass">Lớp (tùy chọn)</label>
+            <input id="studentClass" type="text" placeholder="Ví dụ: 4A1" />
+          </div>
+
+          <div class="info-field">
+            <label for="examDate">Ngày giờ làm bài</label>
+            <input id="examDate" type="datetime-local" readonly />
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+          <button id="btnStartExam" class="btn-primary" type="submit" style="padding:12px 22px; font-size:15px;">
+            Bắt đầu làm bài →
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Khu vực làm bài (ẩn cho đến khi nhập tên) -->
+    <div id="examSession" style="display:none;">
+      <section id="studentBanner" class="student-banner" aria-label="Thông tin thí sinh"></section>
+
+      <section class="progress-wrap" aria-label="Tiến độ làm bài">
+        <div class="progress-meta">
+          <span id="progressText">Đã làm: 0 / 30 câu (0%)</span>
+          <span id="sectionIndicator">Phần I: Tiếng Việt (Câu 1 - 25)</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <div id="examView" class="exam-grid">
+      <div class="q-header">
+        <div>
+          <span class="q-tag" style="background:var(--success-bg); color:#166534;">Hoàn thành bài kiểm tra</span>
+          <h2 style="margin:8px 0 0; font-size:24px;">Kết quả làm bài</h2>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="btnBackToExam" class="btn-secondary" type="button">Làm lại bài</button>
+        </div>
+      </div>
+
+      <div id="resultStats" class="result-hero"></div>
+
+      <h3 style="margin:0 0 12px; font-size:17px;">Xem lại chi tiết từng câu</h3>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Đề mẫu: De_Kiem_Tra_Toan_30_Cau-v3_2.docx • Chấm điểm hoàn toàn trên trình duyệt.</span>
+    <button id="btnDeployHelp" class="btn-ghost" type="button">Hướng dẫn deploy Vercel</button>
+  </footer>
+
+  <!-- Confirm / Alert Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">Xác nhận</h3>
+      <p id="modalDesc"></p>
+      <div id="modalExtra"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_SECONDS = 40 * 60; // 40 phút = 2400 giây
+
+    // Dữ liệu 30 câu hỏi bám sát đề De_Kiem_Tra_Toan_30_Cau-v3_2.docx
+    const QUESTIONS = [
+      // PHẦN I: 25 CÂU TIẾNG VIỆT
+      {
+        id: 1, part: 1, label: "Câu 1", topic: "Biểu thức chứa chữ", type: "mcq",
+        prompt: "Bạn hãy chọn đáp án đúng. Giá trị của biểu thức 65 - 6 × a với a = 7 là:",
+        visual: "q1",
+        options: ["23", "413", "25", "18"],
+        answer: 0,
+        explain: "Thay a = 7 vào biểu thức: 65 - 6 × 7 = 65 - 42 = 23."
+      },
+      {
+        id: 2, part: 1, label: "Câu 2", topic: "Biểu thức chứa chữ", type: "mcq",
+        prompt: "Với giá trị nào của m dưới đây thì biểu thức 72 : (5 + m) có giá trị bằng 8?",
+        options: ["m = 3", "m = 4", "m = 5", "m = 6"],
+        answer: 1,
+        explain: "72 : (5 + m) = 8 ⇒ 5 + m = 72 : 8 = 9 ⇒ m = 4."
+      },
+      {
+        id: 3, part: 1, label: "Câu 3", topic: "Biểu thức chứa chữ", type: "mcq",
+        prompt: "Với m = 20, n = 6, p = 4, hai biểu thức nào dưới đây có giá trị bằng nhau?",
+        visual: "q3",
+        options: [
+          "Biểu thức A và Biểu thức C",
+          "Biểu thức B và Biểu thức C",
+          "Biểu thức A và Biểu thức B",
+          "Cả ba biểu thức đều bằng nhau"
+        ],
+        answer: 2,
+        explain: "A = 20 - (6 + 4) = 10; B = 20 - 6 - 4 = 10; C = 20 - 6 + 4 = 18. Vậy A = B."
+      },
+      {
+        id: 4, part: 1, label: "Câu 4", topic: "Đo góc", type: "mcq",
+        prompt: "Quan sát hình vẽ, góc đỉnh O cạnh OA, OB có số đo là:",
+        visual: "q4",
+        options: ["60°", "120°", "90°", "150°"],
+        answer: 1,
+        explain: "Tia OA trùng vạch 0° (vòng trong), tia OB đi qua vạch 120° nên góc có số đo 120°."
+      },
+      {
+        id: 5, part: 1, label: "Câu 5", topic: "Góc & Đồng hồ", type: "mcq",
+        prompt: "Vào lúc đồng hồ chỉ đúng 5 giờ, kim giờ và kim phút tạo với nhau thành một góc gì?",
+        visual: "q5",
+        options: ["Góc nhọn", "Góc vuông", "Góc tù", "Góc bẹt"],
+        answer: 2,
+        explain: "Mỗi khoảng giờ bằng 30°. Lúc 5 giờ: 5 × 30° = 150° (lớn hơn 90° và nhỏ hơn 180° ⇒ góc tù)."
+      },
+      {
+        id: 6, part: 1, label: "Câu 6", topic: "Suy luận góc", type: "mcq",
+        prompt: "Bạn Lan chọn một trong ba miếng bánh 1, 2, 3 như hình vẽ. Biết rằng miếng bánh Lan chọn không phải là miếng lớn nhất và góc đỉnh O không là góc nhọn. Hỏi bạn Lan chọn miếng bánh số mấy?",
+        visual: "q6",
+        options: ["Miếng số 1", "Miếng số 2", "Miếng số 3", "Không xác định được"],
+        answer: 1,
+        explain: "Miếng 3 lớn nhất (loại). Miếng 1 có góc nhọn (loại). Còn lại miếng số 2 (góc vuông)."
+      },
+      {
+        id: 7, part: 1, label: "Câu 7", topic: "Nhận diện góc", type: "mcq",
+        prompt: "Cho hình dưới đây (tam giác MNP có điểm K trên MP, nối N với K). Hỏi trong hình có tất cả bao nhiêu góc bẹt?",
+        visual: "q7",
+        options: ["0 góc bẹt", "1 góc bẹt", "2 góc bẹt", "3 góc bẹt"],
+        answer: 1,
+        explain: "Điểm K nằm trên đoạn thẳng MP nên tạo thành 1 góc bẹt đỉnh K (góc MKP)."
+      },
+      {
+        id: 8, part: 1, label: "Câu 8", topic: "Chu vi tam giác", type: "mcq",
+        prompt: "Cho tam giác ABC có cạnh AB = 35 cm. Cạnh AC dài gấp 2 lần cạnh AB, cạnh AB ngắn hơn cạnh BC là 15 cm. Hỏi chu vi tam giác ABC bằng bao nhiêu xăng-ti-mét?",
+        options: ["155 cm", "140 cm", "125 cm", "165 cm"],
+        answer: 0,
+        explain: "AC = 35 × 2 = 70 cm; BC = 35 + 15 = 50 cm. Chu vi = 35 + 70 + 50 = 155 cm."
+      },
+      {
+        id: 9, part: 1, label: "Câu 9", topic: "Diện tích & Đổi đơn vị", type: "mcq",
+        prompt: "Nam có hai hình vuông cạnh 5 cm. Nam ghép hai hình vuông đó sát nhau để tạo thành một hình chữ nhật có chiều dài 10 cm. Hỏi diện tích của hình chữ nhật đó là bao nhiêu mi-li-mét vuông (mm²)?",
+        visual: "q9",
+        options: ["50 mm²", "500 mm²", "5 000 mm²", "2 500 mm²"],
+        answer: 2,
+        explain: "Diện tích = 10 × 5 = 50 cm². Đổi: 50 cm² = 5 000 mm²."
+      },
+      {
+        id: 10, part: 1, label: "Câu 10", topic: "Lát nền", type: "mcq",
+        prompt: "Mặt sàn căn phòng của Minh có dạng hình vuông cạnh 4 m. Bố của Minh dự định lát sàn căn phòng bằng các tấm gỗ hình chữ nhật có chiều dài 8 dm và chiều rộng 2 dm. Hỏi bố cần dùng bao nhiêu tấm gỗ để lát kín sàn căn phòng đó?",
+        options: ["80 tấm", "100 tấm", "120 tấm", "160 tấm"],
+        answer: 1,
+        explain: "4 m = 40 dm. Diện tích sàn = 40 × 40 = 1 600 dm². Diện tích 1 tấm = 8 × 2 = 16 dm². Số tấm = 1 600 : 16 = 100."
+      },
+      {
+        id: 11, part: 1, label: "Câu 11", topic: "Cấu tạo số", type: "mcq",
+        prompt: "Giá trị của chữ số 7 trong số 947 285 là:",
+        options: ["700", "7 000", "70 000", "7"],
+        answer: 1,
+        explain: "Chữ số 7 đứng ở hàng nghìn nên có giá trị là 7 000."
+      },
+      {
+        id: 12, part: 1, label: "Câu 12", topic: "Ghép số", type: "mcq",
+        prompt: "Dùng các tấm thẻ dưới đây, ghép được một số có sáu chữ số sao cho lớp nghìn không chứa chữ số 4 và lớp đơn vị không chứa chữ số 6:",
+        visual: "q12",
+        options: ["612 548 hoặc 256 148", "482 561", "614 825", "254 861"],
+        answer: 0,
+        explain: "Tấm [48] phải ở lớp đơn vị (vì lớp nghìn không chứa 4). Hai số thỏa mãn là 612 548 và 256 148."
+      },
+      {
+        id: 13, part: 1, label: "Câu 13", topic: "Làm tròn số", type: "mcq",
+        prompt: "Làm tròn giá tiền của chiếc máy giặt đến hàng trăm nghìn. Giá tiền của chiếc máy giặt khoảng:",
+        visual: "q13",
+        options: ["7 300 000 đồng", "7 400 000 đồng", "7 370 000 đồng", "7 500 000 đồng"],
+        answer: 1,
+        explain: "Số 7 365 000 có chữ số hàng chục nghìn là 6 (≥ 5) nên làm tròn lên 7 400 000 đồng."
+      },
+      {
+        id: 14, part: 1, label: "Câu 14", topic: "Làm tròn số", type: "mcq",
+        prompt: "Chú Ba nhận tiền thưởng cuối tuần. Khi làm tròn số tiền đó đến hàng trăm nghìn thì được khoảng 800 000 đồng. Số tiền nào dưới đây có thể là số tiền thực tế chú Ba nhận được?",
+        options: ["740 000 đồng", "855 000 đồng", "785 000 đồng", "890 000 đồng"],
+        answer: 2,
+        explain: "785 000 đồng làm tròn đến hàng trăm nghìn được 800 000 đồng."
+      },
+      {
+        id: 15, part: 1, label: "Câu 15", topic: "Cấu tạo số theo lớp", type: "mcq",
+        prompt: "Xếp các viên bi vào các hàng của lớp triệu, lớp nghìn, lớp đơn vị như hình dưới đây (mỗi hàng tối đa 9 viên bi). Nếu có tất cả 18 viên bi để lập số có 9 chữ số, số lớn nhất lập được là:",
+        visual: "q15",
+        options: ["990 000 000", "981 000 000", "999 000 000", "891 000 000"],
+        answer: 0,
+        explain: "Để số lớn nhất, ưu tiên các hàng lớn nhất: 9 + 9 = 18 viên ở lớp triệu ⇒ 990 000 000."
+      },
+      {
+        id: 16, part: 1, label: "Câu 16", topic: "Dãy số tự nhiên", type: "fill3",
+        prompt: "Điền 3 số thích hợp vào chỗ trống để được dãy số tự nhiên liên tiếp: 4 997, 4 998, 4 999, ...., ...., ....",
+        answer: ["5000", "5001", "5002"],
+        explain: "Ba số tự nhiên liên tiếp sau 4 999 là 5 000; 5 001; 5 002."
+      },
+      {
+        id: 17, part: 1, label: "Câu 17", topic: "Tính toán số có 5 chữ số", type: "mcq",
+        prompt: "Đặt tính rồi tính: 34 567 + 28 759 = ?",
+        options: ["63 326", "62 326", "63 226", "53 326"],
+        answer: 0,
+        explain: "34 567 + 28 759 = 63 326."
+      },
+      {
+        id: 18, part: 1, label: "Câu 18", topic: "Tính toán số có 5 chữ số", type: "mcq",
+        prompt: "Kết quả của phép trừ 82 405 - 36 748 là:",
+        options: ["45 657", "45 757", "46 657", "45 667"],
+        answer: 0,
+        explain: "82 405 - 36 748 = 45 657."
+      },
+      {
+        id: 19, part: 1, label: "Câu 19", topic: "Tính toán số có 5 chữ số", type: "mcq",
+        prompt: "Tính giá trị của biểu thức: 12 450 × 4 - 18 900",
+        options: ["30 900", "31 900", "29 900", "49 800"],
+        answer: 0,
+        explain: "12 450 × 4 = 49 800; 49 800 - 18 900 = 30 900."
+      },
+      {
+        id: 20, part: 1, label: "Câu 20", topic: "Tính toán số có 5 chữ số", type: "mcq",
+        prompt: "Một nhà máy sản xuất được 48 640 chiếc bút bi trong 8 ngày. Biết mỗi ngày nhà máy sản xuất số bút như nhau. Hỏi trong 1 ngày nhà máy đó sản xuất được bao nhiêu chiếc bút bi?",
+        options: ["6 080 chiếc", "6 800 chiếc", "6 008 chiếc", "5 980 chiếc"],
+        answer: 0,
+        explain: "48 640 : 8 = 6 080 chiếc."
+      },
+      {
+        id: 21, part: 1, label: "Câu 21", topic: "Đổi đơn vị khối lượng", type: "mcq",
+        prompt: "Số thích hợp điền vào chỗ trống là: 4 tấn 35 kg = .... kg",
+        options: ["435", "4 350", "4 035", "40 035"],
+        answer: 2,
+        explain: "4 tấn = 4 000 kg; 4 000 + 35 = 4 035 kg."
+      },
+      {
+        id: 22, part: 1, label: "Câu 22", topic: "Đổi đơn vị diện tích", type: "mcq",
+        prompt: "Số thích hợp điền vào chỗ trống là: 3 m² 8 dm² = .... cm²",
+        options: ["308", "3 080", "30 800", "3 800"],
+        answer: 2,
+        explain: "3 m² = 30 000 cm²; 8 dm² = 800 cm² ⇒ 30 800 cm²."
+      },
+      {
+        id: 23, part: 1, label: "Câu 23", topic: "Đổi đơn vị thời gian", type: "mcq",
+        prompt: "Số thích hợp điền vào chỗ trống là: 2 giờ 25 phút = .... giây",
+        options: ["8 700", "7 500", "145", "8 400"],
+        answer: 0,
+        explain: "2 giờ 25 phút = 145 phút; 145 × 60 = 8 700 giây."
+      },
+      {
+        id: 24, part: 1, label: "Câu 24", topic: "Toán đố khối lượng", type: "mcq",
+        prompt: "Trong một trang trại có ba chú bò sữa mới sinh. Biết tổng cân nặng của ba chú bò là 4 tạ 15 kg. Tổng cân nặng của chú bò thứ nhất và chú bò thứ hai là 275 kg. Vậy cân nặng của chú bò thứ ba là bao nhiêu ki-lô-gam?",
+        options: ["140 kg", "130 kg", "150 kg", "125 kg"],
+        answer: 0,
+        explain: "4 tạ 15 kg = 415 kg. Chú bò thứ ba = 415 - 275 = 140 kg."
+      },
+      {
+        id: 25, part: 1, label: "Câu 25", topic: "Suy luận hình ảnh", type: "mcq",
+        prompt: "Số thích hợp điền vào dấu ? trong hình dưới đây là:",
+        visual: "q25",
+        options: ["70 900", "69 900", "71 900", "55 700"],
+        answer: 0,
+        explain: "3 × 13 500 + 2 × 15 200 = 40 500 + 30 400 = 70 900."
+      },
+
+      // PHẦN II: 5 CÂU TIẾNG ANH
+      {
+        id: 26, part: 2, label: "Question 26", topic: "Place Value", type: "mcq",
+        prompt: "In the number 342 719, the digit 7 is in the:",
+        options: ["ones place", "tens place", "hundreds place", "thousands place"],
+        answer: 2,
+        explain: "In 342 719, from right to left: 9 is ones, 1 is tens, and 7 is hundreds."
+      },
+      {
+        id: 27, part: 2, label: "Question 27", topic: "Multiplication", type: "mcq",
+        prompt: "Which number completes the equation: 125 × 8 = ?",
+        options: ["800", "900", "1 000", "1 200"],
+        answer: 2,
+        explain: "125 × 8 = 1 000."
+      },
+      {
+        id: 28, part: 2, label: "Question 28", topic: "Time", type: "mcq",
+        prompt: "How many seconds are there in 3 minutes?",
+        options: ["180", "160", "200", "300"],
+        answer: 0,
+        explain: "3 × 60 = 180 seconds."
+      },
+      {
+        id: 29, part: 2, label: "Question 29", topic: "Geometry", type: "mcq",
+        prompt: "A rectangle is 8 cm long and 5 cm wide. What is its area?",
+        options: ["13 cm²", "26 cm²", "40 cm²", "80 cm²"],
+        answer: 2,
+        explain: "Area = length × width = 8 × 5 = 40 cm²."
+      },
+      {
+        id: 30, part: 2, label: "Question 30", topic: "Word Problem", type: "mcq",
+        prompt: "A shop sells 6 notebooks for $18. How much do 3 notebooks cost?",
+        options: ["$6", "$9", "$12", "$15"],
+        answer: 1,
+        explain: "The cost of one notebook is $18 ÷ 6 = $3. So 3 notebooks cost 3 × $3 = $9."
+      }
+    ];
+
+    // Minh họa SVG trực quan cho 11 câu hỏi có hình (sát đề gốc)
+    function renderVisual(key) {
+      switch (key) {
+        case "q1":
+          return `
+            <svg width="560" height="118" viewBox="0 0 560 118">
+              <path d="M24 72 C20 50, 42 32, 68 38 C76 24, 92 20, 96 34 C86 44, 88 58, 102 64 C96 76, 82 82, 68 78 C54 90, 34 88, 24 72 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+              <circle cx="74" cy="48" r="3.5" fill="#0f172a"/>
+              <path d="M110 22 H524 A18 18 0 0 1 542 40 V82 A18 18 0 0 1 524 100 H126 L104 110 L110 92 V40 A18 18 0 0 1 110 22 Z" fill="#93c5fd" stroke="#2563eb" stroke-width="2.5"/>
+              <text x="326" y="68" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a">Giá trị của biểu thức 65 − 6 × a với a = 7 là</text>
+            </svg>`;
+        case "q3":
+          return `
+            <svg width="560" height="156" viewBox="0 0 560 156">
+              ${[
+                { x: 20, tag: "A", expr: "m − (n + p)" },
+                { x: 200, tag: "B", expr: "m − n − p" },
+                { x: 380, tag: "C", expr: "m − n + p" }
+              ].map(b => `
+                <g transform="translate(${b.x},10)">
+                  <rect x="70" y="96" width="20" height="40" fill="#78350f"/>
+                  <path d="M40 136 Q80 128 120 136 Z" fill="#65a30d"/>
+                  <rect x="0" y="30" width="160" height="72" rx="12" fill="#d97706" stroke="#78350f" stroke-width="3"/>
+                  <circle cx="116" cy="24" r="14" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                  <polygon points="128,22 142,26 128,31" fill="#f59e0b"/>
+                  <circle cx="62" cy="24" r="21" fill="#ea580c" stroke="#fff" stroke-width="3"/>
+                  <text x="62" y="31" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">${b.tag}</text>
+                  <text x="80" y="74" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">${b.expr}</text>
+                </g>
+              `).join("")}
+            </svg>`;
+        case "q4":
+          return `
+            <svg width="440" height="220" viewBox="0 0 440 220">
+              <path d="M 48 188 A 172 172 0 0 1 392 188 Z" fill="#eef2ff" stroke="#4f46e5" stroke-width="3.5"/>
+              <path d="M 100 188 A 120 120 0 0 1 340 188" fill="none" stroke="#93c5fd" stroke-width="2"/>
+              <line x1="220" y1="188" x2="412" y2="188" stroke="#dc2626" stroke-width="4"/>
+              <line x1="220" y1="188" x2="134" y2="39" stroke="#dc2626" stroke-width="4"/>
+              <path d="M 282 188 A 62 62 0 0 0 166 94" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+              <circle cx="220" cy="188" r="6" fill="#dc2626"/>
+              <text x="220" y="211" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">O</text>
+              <text x="420" y="194" font-size="17" font-weight="800" fill="#dc2626">A</text>
+              <text x="116" y="34" font-size="17" font-weight="800" fill="#dc2626">B</text>
+              <text x="220" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">90°</text>
+              <text x="124" y="128" text-anchor="end" font-size="13" font-weight="700" fill="#1e3a8a">120°</text>
+              <text x="364" y="179" font-size="12" font-weight="700" fill="#1e3a8a">0°</text>
+            </svg>`;
+        case "q3":
+          return `
+            <svg width="560" height="150" viewBox="0 0 560 150">
+              ${[
+                { x: 20, tag: "A", expr: "m − (n + p)" },
+                { x: 200, tag: "B", expr: "m − n − p" },
+                { x: 380, tag: "C", expr: "m − n + p" }
+              ].map(b => `
+                <g transform="translate(${b.x},10)">
+                  <rect x="70" y="92" width="20" height="36" fill="#78350f"/>
+                  <rect x="0" y="26" width="160" height="72" rx="12" fill="#d97706" stroke="#78350f" stroke-width="3"/>
+                  <circle cx="80" cy="24" r="21" fill="#1e3a8a" stroke="#fff" stroke-width="3"/>
+                  <text x="80" y="31" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">${b.tag}</text>
+                  <text x="80" y="70" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">${b.expr}</text>
+                </g>
+              `).join("")}
+            </svg>`;
+        case "q4":
+          return `
+            <svg width="420" height="215" viewBox="0 0 420 215">
+              <path d="M 40 185 A 170 170 0 0 1 380 185 Z" fill="#eff6ff" stroke="#4f46e5" stroke-width="3.5"/>
+              <line x1="210" y1="185" x2="392" y2="185" stroke="#dc2626" stroke-width="4"/>
+              <line x1="210" y1="185" x2="125" y2="38" stroke="#dc2626" stroke-width="4"/>
+              <path d="M 270 185 A 60 60 0 0 0 158 95" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+              <circle cx="210" cy="185" r="6" fill="#dc2626"/>
+              <text x="210" y="208" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">O</text>
+              <text x="400" y="191" font-size="17" font-weight="800" fill="#dc2626">A</text>
+              <text x="108" y="34" font-size="17" font-weight="800" fill="#dc2626">B</text>
+              <text x="210" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">90°</text>
+              <text x="122" y="128" font-size="13" font-weight="700" fill="#1e3a8a">120°</text>
+              <text x="345" y="176" font-size="12" font-weight="700" fill="#1e3a8a">0°</text>
+            </svg>`;
+        case "q5":
+          return `
+            <svg width="210" height="210" viewBox="0 0 210 210">
+              <circle cx="105" cy="105" r="92" fill="#fff" stroke="#1e3a8a" stroke-width="6"/>
+              <text x="105" y="35" text-anchor="middle" font-size="18" font-weight="800">12</text>
+              <text x="176" y="111" text-anchor="middle" font-size="18" font-weight="800">3</text>
+              <text x="105" y="185" text-anchor="middle" font-size="18" font-weight="800">6</text>
+              <text x="34" y="111" text-anchor="middle" font-size="18" font-weight="800">9</text>
+              <line x1="105" y1="105" x2="105" y2="38" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+              <line x1="105" y1="105" x2="149" y2="146" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="105" cy="105" r="7" fill="#0f172a"/>
+            </svg>`;
+        case "q6":
+          return `
+            <svg width="240" height="230" viewBox="0 0 240 230">
+              <path d="M120 115 L210 115 A90 90 0 0 0 172 40 Z" fill="#fde68a" stroke="#92400e" stroke-width="3"/>
+              <path d="M120 115 L172 40 A90 90 0 0 0 36 74 Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/>
+              <path d="M120 115 L36 74 A90 90 0 0 0 210 115 Z" fill="#fecaca" stroke="#991b1b" stroke-width="3"/>
+              <circle cx="120" cy="115" r="6" fill="#0f172a"/>
+              <text x="105" y="138" font-size="16" font-weight="800">O</text>
+              <text x="172" y="92" font-size="18" font-weight="800" fill="#92400e">1</text>
+              <text x="102" y="72" font-size="18" font-weight="800" fill="#1d4ed8">2</text>
+              <text x="115" y="176" font-size="18" font-weight="800" fill="#991b1b">3</text>
+            </svg>`;
+        case "q7":
+          return `
+            <svg width="360" height="180" viewBox="0 0 360 180">
+              <polygon points="40,28 148,82 332,152 114,152" fill="#eff6ff" stroke="#1e3a8a" stroke-width="3.5"/>
+              <line x1="148" y1="82" x2="114" y2="152" stroke="#1e3a8a" stroke-width="3.5"/>
+              <circle cx="148" cy="82" r="5.5" fill="#dc2626"/>
+              <text x="32" y="24" font-size="17" font-weight="800" fill="#1e3a8a">M</text>
+              <text x="158" y="76" font-size="17" font-weight="800" fill="#dc2626">K</text>
+              <text x="338" y="158" font-size="17" font-weight="800" fill="#1e3a8a">P</text>
+              <text x="106" y="173" font-size="17" font-weight="800" fill="#1e3a8a">N</text>
+            </svg>`;
+        case "q9":
+          return `
+            <svg width="320" height="150" viewBox="0 0 320 150">
+              <rect x="65" y="34" width="105" height="105" fill="#86efac" stroke="#166534" stroke-width="3.5"/>
+              <rect x="170" y="34" width="105" height="105" fill="#86efac" stroke="#166534" stroke-width="3.5"/>
+              <text x="117" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#14532d">5 cm</text>
+              <text x="222" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#14532d">5 cm</text>
+              <text x="34" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#14532d">5 cm</text>
+            </svg>`;
+        case "q12":
+          return `
+            <svg width="360" height="115" viewBox="0 0 360 115">
+              ${[
+                { x: 15, n: "48" },
+                { x: 132, n: "61" },
+                { x: 249, n: "25" }
+              ].map(c => `
+                <rect x="${c.x}" y="12" width="96" height="90" rx="16" fill="#fefce8" stroke="#65a30d" stroke-width="4"/>
+                <text x="${c.x + 48}" y="68" text-anchor="middle" font-size="32" font-weight="800" fill="#0f172a">${c.n}</text>
+              `).join("")}
+            </svg>`;
+        case "q13":
+          return `
+            <svg width="260" height="185" viewBox="0 0 260 185">
+              <rect x="65" y="10" width="130" height="122" rx="14" fill="#e2e8f0" stroke="#334155" stroke-width="3.5"/>
+              <circle cx="130" cy="76" r="37" fill="#bae6fd" stroke="#0284c7" stroke-width="4"/>
+              <rect x="35" y="140" width="190" height="38" rx="10" fill="#facc15" stroke="#ca8a04" stroke-width="3"/>
+              <text x="130" y="165" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">7 365 000 đồng</text>
+            </svg>`;
+        case "q15":
+          return `
+            <svg width="520" height="145" viewBox="0 0 520 145">
+              ${[
+                { x: 16, title: "Lớp triệu", color: "#2563eb" },
+                { x: 186, title: "Lớp nghìn", color: "#ea580c" },
+                { x: 356, title: "Lớp đơn vị", color: "#7c3aed" }
+              ].map(g => `
+                <g transform="translate(${g.x},10)">
+                  <line x1="28" y1="0" x2="28" y2="92" stroke="${g.color}" stroke-width="4"/>
+                  <line x1="74" y1="0" x2="74" y2="92" stroke="${g.color}" stroke-width="4"/>
+                  <line x1="120" y1="0" x2="120" y2="92" stroke="${g.color}" stroke-width="4"/>
+                  <rect x="0" y="90" width="148" height="40" rx="8" fill="${g.color}"/>
+                  <text x="74" y="116" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">${g.title}</text>
+                </g>
+              `).join("")}
+            </svg>`;
+        case "q25":
+          return `
+            <svg width="540" height="184" viewBox="0 0 540 184">
+              <rect x="10" y="10" width="260" height="72" rx="10" fill="#fff" stroke="#64748b" stroke-width="2.5"/>
+              <rect x="270" y="10" width="260" height="72" rx="10" fill="#fff" stroke="#64748b" stroke-width="2.5"/>
+              <rect x="10" y="82" width="520" height="92" rx="10" fill="#fff" stroke="#64748b" stroke-width="2.5"/>
+              <circle cx="54" cy="46" r="19" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+              <path d="M54 27 V20 M54 24 Q64 17 68 23" stroke="#16a34a" stroke-width="3" fill="none"/>
+              <text x="166" y="54" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a">= 13 500</text>
+              <path d="M314 27 C302 36, 298 54, 314 65 C330 54, 326 36, 314 27 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+              <text x="426" y="54" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a">= 15 200</text>
+              <g transform="translate(36,112)">
+                <circle cx="18" cy="18" r="16" fill="#ef4444"/><circle cx="60" cy="18" r="16" fill="#ef4444"/><circle cx="102" cy="18" r="16" fill="#ef4444"/>
+              </g>
+              <text x="184" y="136" text-anchor="middle" font-size="26" font-weight="800">+</text>
+              <g transform="translate(212,110)">
+                <ellipse cx="20" cy="20" rx="14" ry="18" fill="#f59e0b"/><ellipse cx="58" cy="20" rx="14" ry="18" fill="#f59e0b"/>
+              </g>
+              <text x="332" y="136" text-anchor="middle" font-size="26" font-weight="800">=</text>
+              <text x="432" y="142" text-anchor="middle" font-size="38" font-weight="900" fill="#dc2626">?</text>
+            </svg>`;
+        default:
+          return "";
+      }
+    }
+
+    // Trạng thái bài làm (chỉ lưu trong bộ nhớ phiên hiện tại, không DB)
+    let started = false;
+    let studentInfo = { name: "", className: "", date: "" };
+    let currentIdx = 0;
+    let answers = Array(QUESTIONS.length).fill(null);
+    let remainingSeconds = TOTAL_SECONDS;
+    let elapsedSeconds = 0;
+    let submitted = false;
+    let timerId = null;
+
+    const el = {
+      startView: document.getElementById("startView"),
+      startForm: document.getElementById("startForm"),
+      studentName: document.getElementById("studentName"),
+      studentClass: document.getElementById("studentClass"),
+      examDate: document.getElementById("examDate"),
+      nameError: document.getElementById("nameError"),
+      examSession: document.getElementById("examSession"),
+      studentBanner: document.getElementById("studentBanner"),
+      timerPill: document.getElementById("timerPill"),
+      timerText: document.getElementById("timerText"),
+      progressText: document.getElementById("progressText"),
+      progressFill: document.getElementById("progressFill"),
+      sectionIndicator: document.getElementById("sectionIndicator"),
+      examView: document.getElementById("examView"),
+      resultView: document.getElementById("resultView"),
+      qBadge: document.getElementById("qBadge"),
+      qPart: document.getElementById("qPart"),
+      qTopic: document.getElementById("qTopic"),
+      qPrompt: document.getElementById("qPrompt"),
+      qVisual: document.getElementById("qVisual"),
+      qAnswers: document.getElementById("qAnswers"),
+      navPart1: document.getElementById("navPart1"),
+      navPart2: document.getElementById("navPart2"),
+      resultStats: document.getElementById("resultStats"),
+      reviewList: document.getElementById("reviewList"),
+      modalBackdrop: document.getElementById("modalBackdrop"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalDesc: document.getElementById("modalDesc"),
+      modalExtra: document.getElementById("modalExtra"),
+      modalActions: document.getElementById("modalActions")
+    };
+
+    function getCurrentDateTimeLocal() {
+      const now = new Date();
+      const pad = (value) => String(value).padStart(2, "0");
+      return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    }
+
+    function formatDisplayDate(dateTime) {
+      if (!dateTime) return "Chưa ghi";
+      const [datePart, timePart] = dateTime.split("T");
+      const dateParts = datePart.split("-");
+      if (dateParts.length !== 3) return dateTime;
+      const dateText = `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+      return timePart ? `${dateText} lúc ${timePart}` : dateText;
+    }
+
+    function renderStudentBanner() {
+      const classText = studentInfo.className ? studentInfo.className : "Chưa ghi";
+      const dateText = formatDisplayDate(studentInfo.date);
+      el.studentBanner.innerHTML = `
+        <div><strong>Họ và tên:</strong> ${studentInfo.name}</div>
+        <div><strong>Lớp:</strong> ${classText}</div>
+        <div><strong>Ngày làm bài:</strong> ${dateText}</div>
+      `;
+    }
+
+    function startExamSession() {
+      const nameVal = el.studentName.value.trim();
+      if (!nameVal) {
+        el.studentName.classList.add("invalid");
+        el.nameError.classList.add("show");
+        el.studentName.focus();
+        return;
+      }
+
+      el.studentName.classList.remove("invalid");
+      el.nameError.classList.remove("show");
+      el.examDate.value = getCurrentDateTimeLocal();
+
+      studentInfo = {
+        name: nameVal,
+        className: el.studentClass.value.trim(),
+        date: el.examDate.value
+      };
+
+      started = true;
+      submitted = false;
+      currentIdx = 0;
+      answers = Array(QUESTIONS.length).fill(null);
+      remainingSeconds = TOTAL_SECONDS;
+      elapsedSeconds = 0;
+
+      el.startView.style.display = "none";
+      el.examSession.style.display = "block";
+      el.examView.style.display = "grid";
+      el.resultView.style.display = "none";
+
+      document.getElementById("btnSubmitTop").disabled = false;
+      document.getElementById("btnResetTop").disabled = false;
+
+      renderStudentBanner();
+      renderQuestion();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function isAnswered(val, q) {
+      if (q.type === "fill3") {
+        return Array.isArray(val) && val.some(x => String(x || "").trim() !== "");
+      }
+      return val !== null && val !== undefined;
+    }
+
+    function normalizeNum(s) {
+      return String(s || "").replace(/[\s,.]/g, "").trim();
+    }
+
+    function checkQuestion(q, val) {
+      if (q.type === "fill3") {
+        if (!Array.isArray(val)) return false;
+        return q.answer.every((target, i) => normalizeNum(val[i]) === normalizeNum(target));
+      }
+      return val === q.answer;
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerUI();
+      timerId = setInterval(() => {
+        if (submitted) return;
+        remainingSeconds = Math.max(0, remainingSeconds - 1);
+        elapsedSeconds = TOTAL_SECONDS - remainingSeconds;
+        updateTimerUI();
+        if (remainingSeconds === 0) {
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function updateTimerUI() {
+      el.timerText.textContent = formatTime(remainingSeconds);
+      el.timerPill.classList.remove("warning", "danger");
+      if (remainingSeconds <= 60) el.timerPill.classList.add("danger");
+      else if (remainingSeconds <= 5 * 60) el.timerPill.classList.add("warning");
+    }
+
+    function renderNavigator() {
+      el.navPart1.innerHTML = "";
+      el.navPart2.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-item";
+        btn.textContent = q.id;
+
+        if (submitted) {
+          const ok = checkQuestion(q, answers[idx]);
+          btn.classList.add(ok ? "correct" : "wrong");
+        } else if (isAnswered(answers[idx], q)) {
+          btn.classList.add("answered");
+        }
+
+        if (!submitted && idx === currentIdx) {
+          btn.classList.add("current");
+        }
+
+        btn.addEventListener("click", () => {
+          if (submitted) {
+            const target = document.getElementById(`review-q-${q.id}`);
+            target?.scrollIntoView({ behavior: "smooth", block: "center" });
+          } else {
+            currentIdx = idx;
+            renderQuestion();
+          }
+        });
+
+        (q.part === 1 ? el.navPart1 : el.navPart2).appendChild(btn);
+      });
+    }
+
+    function renderProgress() {
+      const done = QUESTIONS.reduce((acc, q, i) => acc + (isAnswered(answers[i], q) ? 1 : 0), 0);
+      const pct = Math.round((done / QUESTIONS.length) * 100);
+      el.progressText.textContent = `Đã làm: ${done} / ${QUESTIONS.length} câu (${pct}%)`;
+      el.progressFill.style.width = `${pct}%`;
+
+      const q = QUESTIONS[currentIdx];
+      el.sectionIndicator.textContent = q.part === 1
+        ? "Phần I: Tiếng Việt (Câu 1 - 25)"
+        : "Phần II: Tiếng Anh (Question 26 - 30)";
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      el.qBadge.textContent = `${q.label} / 30`;
+      el.qPart.textContent = q.part === 1 ? "Phần I • Tiếng Việt" : "Phần II • Tiếng Anh";
+      el.qPart.className = q.part === 2 ? "q-tag en" : "q-tag";
+      el.qTopic.textContent = q.topic;
+      el.qPrompt.textContent = q.prompt;
+
+      if (q.visual) {
+        el.qVisual.style.display = "flex";
+        el.qVisual.innerHTML = renderVisual(q.visual);
+      } else {
+        el.qVisual.style.display = "none";
+        el.qVisual.innerHTML = "";
+      }
+
+      el.qAnswers.innerHTML = "";
+
+      if (q.type === "mcq") {
+        const list = document.createElement("div");
+        list.className = "options";
+        const keys = ["A", "B", "C", "D"];
+
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn" + (answers[currentIdx] === i ? " selected" : "");
+          btn.innerHTML = `<span class="option-key">${keys[i]}</span><span>${opt}</span>`;
+          btn.addEventListener("click", () => {
+            answers[currentIdx] = i;
+            renderQuestion();
+            renderNavigator();
+            renderProgress();
+          });
+          list.appendChild(btn);
+        });
+        el.qAnswers.appendChild(list);
+      } else if (q.type === "fill3") {
+        const currentVals = Array.isArray(answers[currentIdx]) ? answers[currentIdx] : ["", "", ""];
+        const grid = document.createElement("div");
+        grid.className = "fill-grid";
+
+        [0, 1, 2].forEach(i => {
+          const field = document.createElement("div");
+          field.className = "fill-field";
+          field.innerHTML = `
+            <label for="fill-${i}">Số thứ ${i + 1}</label>
+            <input id="fill-${i}" type="text" inputmode="numeric" placeholder="Nhập số..." value="${currentVals[i] || ""}" />
+          `;
+          const input = field.querySelector("input");
+          input.addEventListener("input", () => {
+            const next = Array.isArray(answers[currentIdx]) ? [...answers[currentIdx]] : ["", "", ""];
+            next[i] = input.value;
+            answers[currentIdx] = next;
+            renderNavigator();
+            renderProgress();
+          });
+          grid.appendChild(field);
+        });
+
+        const note = document.createElement("div");
+        note.className = "hint-note";
+        note.textContent = "Gợi ý: Nhập 3 số tự nhiên liên tiếp sau 4 999 (có thể viết 5000 hoặc 5 000).";
+
+        el.qAnswers.appendChild(grid);
+        el.qAnswers.appendChild(note);
+      }
+
+      document.getElementById("btnPrev").disabled = currentIdx === 0;
+      document.getElementById("btnNext").textContent = currentIdx === QUESTIONS.length - 1 ? "Xem lại & Nộp bài" : "Câu tiếp →";
+
+      renderNavigator();
+      renderProgress();
+    }
+
+    function openModal({ title, desc, extraHtml = "", actions = [] }) {
+      el.modalTitle.textContent = title;
+      el.modalDesc.textContent = desc;
+      el.modalExtra.innerHTML = extraHtml;
+      el.modalActions.innerHTML = "";
+      actions.forEach(a => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = a.className || "btn-secondary";
+        btn.textContent = a.label;
+        btn.addEventListener("click", () => {
+          closeModal();
+          a.onClick?.();
+        });
+        el.modalActions.appendChild(btn);
+      });
+      el.modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      el.modalBackdrop.classList.remove("open");
+    }
+
+    function requestSubmit() {
+      if (submitted) return;
+      const unanswered = QUESTIONS.reduce((acc, q, i) => acc + (isAnswered(answers[i], q) ? 0 : 1), 0);
+      if (unanswered > 0) {
+        openModal({
+          title: "Còn câu hỏi chưa làm",
+          desc: `Bạn còn ${unanswered} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài ngay không?`,
+          actions: [
+            { label: "Làm tiếp", className: "btn-secondary" },
+            { label: "Vẫn nộp bài", className: "btn-primary", onClick: () => submitExam(false) }
+          ]
+        });
+      } else {
+        openModal({
+          title: "Xác nhận nộp bài",
+          desc: "Bạn đã hoàn thành 30/30 câu. Nộp bài để xem điểm ngay?",
+          actions: [
+            { label: "Kiểm tra lại", className: "btn-secondary" },
+            { label: "Nộp bài", className: "btn-primary", onClick: () => submitExam(false) }
+          ]
+        });
+      }
+    }
+
+    function submitExam(autoByTimeout) {
+      submitted = true;
+      stopTimer();
+      elapsedSeconds = TOTAL_SECONDS - remainingSeconds;
+
+      let totalCorrect = 0;
+      let part1Correct = 0;
+      let part2Correct = 0;
+
+      const keys = ["A", "B", "C", "D"];
+      el.reviewList.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const ok = checkQuestion(q, answers[idx]);
+        if (ok) {
+          totalCorrect++;
+          if (q.part === 1) part1Correct++;
+          else part2Correct++;
+        }
+
+        let userText = "Chưa trả lời";
+        let correctText = "";
+
+        if (q.type === "mcq") {
+          if (answers[idx] !== null) {
+            userText = `${keys[answers[idx]]}. ${q.options[answers[idx]]}`;
+          }
+          correctText = `${keys[q.answer]}. ${q.options[q.answer]}`;
+        } else {
+          if (Array.isArray(answers[idx]) && answers[idx].some(x => String(x || "").trim() !== "")) {
+            userText = answers[idx].map(x => String(x || "").trim() || "?").join(", ");
+          }
+          correctText = q.answer.join(", ");
+        }
+
+        const item = document.createElement("article");
+        item.id = `review-q-${q.id}`;
+        item.className = `review-item ${ok ? "is-correct" : "is-wrong"}`;
+        item.innerHTML = `
+          <div class="q-header" style="margin-bottom:8px;">
+            <strong>${q.label} • ${q.topic}</strong>
+            <span class="badge-status ${ok ? "ok" : "no"}">${ok ? "✓ Đúng" : "✕ Sai"}</span>
+          </div>
+          <div style="font-weight:600; margin-bottom:8px;">${q.prompt}</div>
+          <div style="font-size:14px;">
+            <span>Đáp án của bạn: <strong>${userText}</strong></span> •
+            <span>Đáp án đúng: <strong style="color:#15803d;">${correctText}</strong></span>
+          </div>
+          <div class="explain-box"><strong>Giải thích:</strong> ${q.explain}</div>
+        `;
+        el.reviewList.appendChild(item);
+      });
+
+      const score10 = ((totalCorrect / QUESTIONS.length) * 10).toFixed(2).replace(/\.00$/, "");
+      el.resultStats.innerHTML = `
+        <div class="stat-box">
+          <div class="stat-label">Điểm số (thang 10)</div>
+          <div class="stat-value">${score10}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Số câu đúng</div>
+          <div class="stat-value">${totalCorrect} / 30</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Phần I (TV) / Phần II (TA)</div>
+          <div class="stat-value" style="font-size:22px;">${part1Correct}/25 • ${part2Correct}/5</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Thời gian làm bài</div>
+          <div class="stat-value" style="font-size:22px;">${formatTime(elapsedSeconds)}</div>
+        </div>
+      `;
+
+      el.examView.style.display = "none";
+      el.resultView.style.display = "block";
+      document.getElementById("btnSubmitTop").disabled = true;
+      renderStudentBanner();
+      renderNavigator();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (autoByTimeout) {
+        openModal({
+          title: "Hết giờ làm bài (40:00)",
+          desc: `Hệ thống đã tự động nộp bài cho ${studentInfo.name} và tính điểm.`,
+          actions: [{ label: "Xem kết quả", className: "btn-primary" }]
+        });
+      }
+    }
+
+    function resetExam() {
+      stopTimer();
+      started = false;
+      submitted = false;
+      currentIdx = 0;
+      answers = Array(QUESTIONS.length).fill(null);
+      remainingSeconds = TOTAL_SECONDS;
+      elapsedSeconds = 0;
+      el.examDate.value = getCurrentDateTimeLocal();
+
+      updateTimerUI();
+      el.examSession.style.display = "none";
+      el.startView.style.display = "block";
+      document.getElementById("btnSubmitTop").disabled = true;
+      document.getElementById("btnResetTop").disabled = true;
+      el.studentName.focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Events
+    el.startForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      startExamSession();
+    });
+
+    el.studentName.addEventListener("input", () => {
+      if (el.studentName.value.trim()) {
+        el.studentName.classList.remove("invalid");
+        el.nameError.classList.remove("show");
+      }
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      if (!started || submitted) return;
+      if (currentIdx > 0) { currentIdx--; renderQuestion(); }
+    });
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      if (!started || submitted) return;
+      if (currentIdx < QUESTIONS.length - 1) { currentIdx++; renderQuestion(); }
+      else requestSubmit();
+    });
+
+    document.getElementById("btnClear").addEventListener("click", () => {
+      if (!started || submitted) return;
+      answers[currentIdx] = null;
+      renderQuestion();
+      renderNavigator();
+      renderProgress();
+    });
+
+    document.getElementById("btnSubmitTop").addEventListener("click", () => {
+      if (started && !submitted) requestSubmit();
+    });
+
+    document.getElementById("btnResetTop").addEventListener("click", () => {
+      if (!started) return;
+      openModal({
+        title: "Làm lại từ đầu?",
+        desc: "Toàn bộ đáp án hiện tại sẽ bị xóa, quay lại màn hình nhập thông tin và đặt lại đồng hồ 40:00.",
+        actions: [
+          { label: "Hủy", className: "btn-secondary" },
+          { label: "Làm lại", className: "btn-danger", onClick: resetExam }
+        ]
+      });
+    });
+
+    document.getElementById("btnBackToExam").addEventListener("click", resetExam);
+
+    document.getElementById("btnDeployHelp").addEventListener("click", () => {
+      openModal({
+        title: "Cách deploy lên Vercel (không cần database)",
+        desc: "Lưu file này thành index.html trong một thư mục, sau đó chọn 1 trong 2 cách:",
+        extraHtml: `
+          <pre class="code-tip">npx vercel --prod
+# hoặc kéo thả thư mục chứa index.html lên vercel.com/new</pre>
+        `,
+        actions: [{ label: "Đóng", className: "btn-primary" }]
+      });
+    });
+
+    el.modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === el.modalBackdrop) closeModal();
+    });
+
+    // Khởi tạo: tự động lấy ngày giờ hiện tại theo múi giờ máy người dùng
+    el.examDate.value = getCurrentDateTimeLocal();
+    updateTimerUI();
+  </script>
+</body>
+</html>
